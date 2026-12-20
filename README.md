@@ -5,8 +5,7 @@
 
 A tiny command-line media downloader for YouTube and SoundCloud.
 
-Written in C because I wanted to see how the sausage is made (spoiler:
-the sausage is mostly obfuscated JavaScript and moving stream URLs).
+Written in C cause
 
 ## What it does
 
