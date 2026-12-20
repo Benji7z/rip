@@ -1,5 +1,8 @@
 # rip
 
+# This project is not functional (yet)
+
+
 A tiny command-line media downloader for YouTube and SoundCloud.
 
 Written in C because I wanted to see how the sausage is made (spoiler:

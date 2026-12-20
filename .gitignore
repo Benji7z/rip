@@ -1,4 +1,6 @@
 *.o
+*.d
 rip
 build/
 .DS_Store
+rip-output.*

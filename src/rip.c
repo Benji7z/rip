@@ -20,18 +20,18 @@ int main(int argc, char **argv)
 
     html = http_get(argv[1]);
     if (!html) {
-        fprintf(stderr, "rip: failed to fetch %s\n", argv[0]);
+        fprintf(stderr, "rip: failed to fetch %s\n", argv[1]);
         return 1;
     }
 
     if (strstr(argv[1], "youtube.com") || strstr(argv[1], "youtu.be")) {
-        if (extract_youtube(html, &info) != 0) {
+        if (extract_youtube(argv[1], html, &info) != 0) {
             fprintf(stderr, "rip: could not extract YouTube media\n");
             free(html);
             return 1;
         }
     } else if (strstr(argv[1], "soundcloud.com")) {
-        if (extract_soundcloud(html, &info) != 0) {
+        if (extract_soundcloud(argv[1], html, &info) != 0) {
             fprintf(stderr, "rip: could not extract SoundCloud media\n");
             free(html);
             return 1;

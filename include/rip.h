@@ -9,6 +9,7 @@ typedef struct {
     char *ext;
     int has_audio;
     int has_video;
+    int hls;        /* url is an HLS playlist (.m3u8), needs ffmpeg */
 } MediaInfo;
 
 void media_info_free(MediaInfo *info);
