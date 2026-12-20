@@ -1,10 +1,10 @@
 CC      ?= cc
-CFLAGS  ?= -Wall -Wextra -O2 -std=c11
+CFLAGS  ?= -Wall -Wextra -O2 -std=c11 -Iinclude
 LDFLAGS ?= -lcurl
 
 PREFIX ?= /usr/local
 
-SRCS = rip.c http.c extract.c download.c
+SRCS = src/rip.c src/http.c src/extract.c src/download.c
 OBJS = $(SRCS:.c=.o)
 
 rip: $(OBJS)

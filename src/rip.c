@@ -56,3 +56,15 @@ int main(int argc, char **argv)
     media_info_free(&info);
     return 0;
 }
+
+void media_info_free(MediaInfo *info)
+{
+    if (!info)
+        return;
+    free(info->url);
+    free(info->title);
+    free(info->ext);
+    info->url = NULL;
+    info->title = NULL;
+    info->ext = NULL;
+}
