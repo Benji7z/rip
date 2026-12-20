@@ -3,6 +3,7 @@
 
 #include <stdlib.h>
 #include <string.h>
+#include <stdio.h>
 
 #include <curl/curl.h>
 
@@ -56,6 +57,12 @@ char *http_get(const char *url)
                      "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0");
 
     res = curl_easy_perform(curl);
+    if (res != CURLE_OK && getenv("RIP_DEBUG")) {
+        long code = 0;
+        curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &code);
+        fprintf(stderr, "rip: debug: GET %s -> %s (HTTP %ld)\n",
+                url, curl_easy_strerror(res), code);
+    }
     curl_easy_cleanup(curl);
 
     if (res != CURLE_OK) {
